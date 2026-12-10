@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MTI - Independent casino information and comparison platform.">
+<title>MTI Affiliate</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#171717;border-bottom:1px solid #333}
+.logo{font-size:37px;font-weight:1000;font-style:italic;color:#ef1831}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px}
+.lang,.admin{background:#292929;color:white}
+main{max-width:1050px;margin:auto;padding:22px 16px 100px}
+.hero{padding:48px 15px;text-align:center;background:linear-gradient(130deg,#351014,#171717);border:1px solid #492126;border-radius:20px}
+.hero h1{font-size:42px;margin:0;color:#f21b36}
+.hero p{color:#ccc}
+.tag{font-size:11px;color:#aaa;letter-spacing:2px}
+.section-title{margin:30px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:#1c1c1c;border:1px solid #353535;border-radius:15px;padding:20px;text-align:center}
+.card img{width:100%;height:65px;object-fit:contain}
+.card h3{margin:12px 0}
+.card p{font-size:13px;color:#aaa}
+.card a{display:inline-block;background:#e71932;color:white;padding:11px 18px;border-radius:8px;text-decoration:none;margin-top:10px}
+.card button{margin-top:8px;background:#333;color:white}
+.disclosure{margin-top:25px;padding:18px;background:#191919;border-radius:13px;color:#aaa;font-size:13px;line-height:1.7}
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
+nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:#171717;border-top:1px solid #333;padding:16px 5px;color:#aaa;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:15px;z-index:5}
+.panel{background:#202020;border:1px solid #444;border-radius:15px;padding:22px;width:100%;max-width:400px}
+.panel input,.panel textarea{width:100%;padding:12px;margin:7px 0 15px;background:#303030;border:1px solid #555;border-radius:8px;color:white}
+.panel label{font-size:13px;color:#ccc}
+.primary{background:#ed1933;color:white;width:100%}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MTİ</div>
+ <div>
+  <button class="lang" onclick="changeLang()">EN / TR</button>
+  <button class="admin" onclick="openAdmin()">⚙ Admin</button>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="tag">INDEPENDENT INFORMATION PLATFORM</div>
+  <h1>MTİ AFFILIATE</h1>
+  <p id="subtitle">Casino information, reviews and comparisons.</p>
+  <p>18+ | Play Responsibly</p>
+ </section>
+
+ <h2 class="section-title" id="sponsorTitle">Featured Partners</h2>
+ <div class="grid" id="sponsors"></div>
+
+ <section class="disclosure">
+  <h3 id="disclosureTitle">Advertising Disclosure</h3>
+  <p id="disclosureText">MTI may receive compensation through affiliate partnerships. This may affect how offers are displayed. All relevant terms and conditions should be reviewed before visiting an operator.</p>
+  <p>18+. Gambling involves risk. Never gamble more than you can afford to lose. Gambling is not a way to make money.</p>
+  <p>Only operators legally authorised for the visitor's location may be listed.</p>
+ </section>
+</main>
+
+<footer>
+ MTİ Affiliate · <span id="year"></span>
+ <p>About · Contact · Privacy · Terms · Responsible Gambling</p>
+</footer>
+
+<nav>
+ <span>⌂ Home</span>
+ <span>♙ Partners</span>
+ <span>▤ Reviews</span>
+ <span>ⓘ About</span>
+</nav>
+
+<div class="modal" id="modal">
+ <div class="panel">
+  <button onclick="closeAdmin()" style="float:right;background:#333;color:white">X</button>
+  <h2>MTİ Sponsor Manager</h2>
+  <label>Admin demo – not secured for production</label>
+  <label>Brand name</label>
+  <input id="brand" placeholder="Brand name">
+  <label>Logo URL</label>
+  <input id="logo" placeholder="https://...">
+  <label>Website URL</label>
+  <input id="url" placeholder="https://...">
+  <label>UK licence / verification notes</label>
+  <input id="licence" placeholder="Verification reference">
+  <button class="primary" onclick="addSponsor()">Add sponsor</button>
+  <p style="font-size:11px;color:#aaa">Demo only: records are stored in this browser. Do not enter real customer or financial data.</p>
+ </div>
+</div>
+
+<script>
+let sponsors=JSON.parse(localStorage.getItem("mti-demo")||"[]");
+let english=true;
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function render(){
+ const area=document.getElementById("sponsors");
+ area.innerHTML="";
+ if(!sponsors.length){
+  area.innerHTML='<div class="card" style="grid-column:1/-1;color:#aaa">Sponsor listings will appear here.</div>';
+ }
+ sponsors.forEach((s,i)=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const h=document.createElement("h3");
+  h.textContent=s.brand;
+  card.appendChild(h);
+  if(s.logo){
+   const img=document.createElement("img");
+   img.src=s.logo;img.alt=s.brand+" logo";
+   card.insertBefore(img,h);
+  }
+  const p=document.createElement("p");
+  p.textContent="Licence information: "+s.licence;
+  card.appendChild(p);
+  const link=document.createElement("a");
+  link.href=s.url;link.target="_blank";link.rel="nofollow sponsored noopener";
+  link.textContent=english?"Visit website":"Web sitesini ziyaret et";
+  card.appendChild(link);
+  const del=document.createElement("button");
+  del.textContent="Remove";
+  del.onclick=()=>{sponsors.splice(i,1);save()};
+  card.appendChild(del);
+  area.appendChild(card);
+ });
+}
+function save(){
+ localStorage.setItem("mti-demo",JSON.stringify(sponsors));
+ render();
+}
+function addSponsor(){
+ const brand=document.getElementById("brand").value.trim();
+ const logo=document.getElementById("logo").value.trim();
+ const url=document.getElementById("url").value.trim();
+ const licence=document.getElementById("licence").value.trim();
+ try{
+  if(!brand||!url)throw Error();
+  const u=new URL(url);
+  if(!["https:","http:"].includes(u.protocol))throw Error();
+  if(logo&&!["https:","http:"].includes(new URL(logo).protocol))throw Error();
+ }catch(e){alert("Enter valid sponsor details and URLs.");return}
+ sponsors.push({brand,logo,url,licence});
+ save();closeAdmin();
+}
+function openAdmin(){document.getElementById("modal").style.display="flex"}
+function closeAdmin(){document.getElementById("modal").style.display="none"}
+function changeLang(){
+ english=!english;
+ document.documentElement.lang=english?"en":"tr";
+ document.getElementById("subtitle").textContent=english?
+ "Casino information, reviews and comparisons.":
+ "Casino bilgileri, incelemeler ve karşılaştırmalar.";
+ document.getElementById("sponsorTitle").textContent=english?"Featured Partners":"Öne Çıkan Sponsorlar";
+ document.getElementById("disclosureTitle").textContent=english?"Advertising Disclosure":"Reklam Açıklaması";
+ document.getElementById("disclosureText").textContent=english?
+ "MTI may receive compensation through affiliate partnerships. This may affect how offers are displayed. All relevant terms and conditions should be reviewed before visiting an operator.":
+ "MTI affiliate ortaklıklarından komisyon elde edebilir. Bu durum tekliflerin gösterimini etkileyebilir. Operatörleri ziyaret etmeden önce tüm şartları inceleyin.";
+ render();
+}
+render();
+</script>
+</body>
+</html>
